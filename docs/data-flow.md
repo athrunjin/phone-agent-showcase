@@ -25,7 +25,7 @@ A small program reads notifications. It does not touch the screen and cannot sen
 1. For each new message it announces only a number and the kind of conversation, without the sender's text.
 2. The assistant asks for the message by its number. The text comes back inside clear markers that say it was written by someone else.
 
-This keeps a stranger's words out of the place where instructions normally arrive.
+This keeps a stranger's words out of the place where instructions normally arrive. The markers lower the risk of prompt injection; they do not remove it. What stops a wrong send is the second gate, which the tools enforce.
 
 ## Text on the screen is not an instruction
 
@@ -33,4 +33,4 @@ Pages and messages can contain sentences aimed at an AI. They are treated like a
 
 ## The send log
 
-One line is written **before** the tap and one after the result is known. If the program dies in between, the first line is still there, and the message counts as "uncertain" and not as "not sent". Each line also carries a checksum of the line before it, so a damaged or edited log is noticed, and sending stops until a person has looked.
+One line is written **before** the tap and one after the result is known. If the program dies in between, the first line is still there, and the message counts as "uncertain" and not as "not sent". Each line also carries a hash of the line before it, so a torn write, a line missing from the middle or a change to an earlier line is noticed, and sending stops until a person has looked. The chain has no key: it guards against accidents and bugs, not against someone who can rewrite the whole file or cut lines off its end.

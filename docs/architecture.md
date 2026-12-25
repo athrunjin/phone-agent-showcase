@@ -45,6 +45,14 @@ Before a step chosen by the model is carried out:
 
 A check that fails to finish counts as a refusal.
 
+## How the model is called
+
+phone-agent does not call a model API itself. An AI client runs the model: in a chat session, or as a command started from the terminal that runs unattended.
+
+A task started from the terminal has a time limit, 10 minutes unless another is given. When it is reached the task is stopped and counts as failed. Such a task ends with one of three results: done, failed or needs approval.
+
+Not measured yet: what a task costs, and whether a new version of the model behaves as the old one did.
+
 ## Limits of this design
 
 - The checks guard against mistakes. They are not a security boundary against someone who already controls the machine.

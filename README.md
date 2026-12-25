@@ -33,6 +33,14 @@ The interesting part is not that it can tap. It is deciding **what it may do on 
 3. **What is on the screen is data, not instructions.** A message that says "ignore your rules" is only text to report.
 4. **Leave a trail.** Every task has a record, a result and screenshots.
 
+## How this was built
+
+AI coding agents write most of the code of phone-agent. I decide what it may and may not do, and I approve every push and every pull-request merge. Before I approve, I read the agent's summary and the test results, and I read the diff when a change touches security or core rules.
+
+On 25 December 2026 the main branch of the private code had more than 880 automated tests. That is the number of tests the test runner ran, not a coverage figure.
+
+In December 2026 a read-only review by a model that had not written the code raised 12 findings on one feature. When the same reviewer read the fixes, it found that they had brought in a regression: one kind of tap target was left without a check it needed. That was repaired as well; the last repair has not been reviewed again.
+
 ## Read more
 
 - [Architecture](docs/architecture.md): the parts and why they are separate
